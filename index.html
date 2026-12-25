@@ -3,114 +3,168 @@
 <head>
 <meta charset="utf-8">
 <title>Faísca</title>
-<meta name="description" content="Faísca, um app pra quem tem TDAH ou superdotação. Em pré-lançamento. Rola, que o dia acontece.">
+<meta name="description" content="Faísca, um app pra quem tem TDAH ou superdotação. Em pré-lançamento. Vê o vídeo e rola um dia inteiro com ela.">
 <link rel="canonical" href="https://institutoevereste.github.io/faisca-landing/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://institutoevereste.github.io/faisca-landing/">
 <meta property="og:title" content="Faísca. A brasa que nunca apaga.">
-<meta property="og:description" content="Um app pra quem tem TDAH ou superdotação. Em breve. Rola, que o dia acontece.">
+<meta property="og:description" content="Um app pra quem tem TDAH ou superdotação. Em breve. Vê o vídeo e rola um dia inteiro com ela.">
 <meta property="og:image" content="https://institutoevereste.github.io/faisca-landing/previa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A Faísca acesa, de olhos fechados, ao lado da frase A brasa que nunca apaga.">
+<meta property="og:image:alt" content="A Faísca acesa num celular, de olhos fechados, ao lado da frase A brasa que nunca apaga.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#12151C">
+<meta name="theme-color" content="#FFF4EC">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23FF4B1F'/%3E%3Cg fill='none' stroke='%2312151C' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M16 34q6-9 12-1M36 33q6-8 12 1'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=17c36f12">
 </head>
 <body>
 <header id="topo">
  <a class="marca" href="#inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#FF4B1F"/><g fill="none" stroke="#12151C" stroke-width="4.4" stroke-linecap="round"><path d="M15 35q6-9 12-1M37 34q6-8 12 1"/></g></svg>Faísca</a>
- <nav aria-label="página"><a href="#predio">O dia</a><a href="#papo">Perguntas</a></nav>
- <button id="som" type="button" aria-label="som" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="onda" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6.3a8.5 8.5 0 0 1 0 11.4"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+ <nav id="caminhos" aria-label="página"><a href="#video">Como funciona</a><a href="#dia">Um dia comigo</a><a href="#papo">Perguntas</a></nav>
+ <button id="som" type="button" data-som aria-pressed="false" aria-label="som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="onda" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6.3a8.5 8.5 0 0 1 0 11.4"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
  <a class="me" href="https://www.instagram.com/marllongabrel/" target="_blank" rel="noopener" aria-label="Me chama no Instagram">Me chama</a>
+ <button id="menu" type="button" aria-expanded="false" aria-controls="caminhos" aria-label="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
 </header>
 <main>
 
 <section id="inicio" aria-labelledby="t-inicio">
- <div class="fala"><h1 id="t-inicio" tabindex="-1">A brasa que nunca apaga.</h1><p>Eu sou a Faísca, um app pra quem tem TDAH ou superdotação. Em breve.</p>
-  <div class="mao"><a class="pri fogo" href="https://www.instagram.com/marllongabrel/" target="_blank" rel="noopener" aria-label="Me chama quando abrir, no Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17" cy="7" r=".9" fill="currentColor"/></svg>Me chama quando abrir</a><a class="sec" href="#abas">Rola e vê o dia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5L12 19l6.5-6.5"/></svg></a></div></div>
+ <div class="palco">
+ <div class="fala"><h1 id="t-inicio" tabindex="-1">A brasa que nunca apaga.</h1><p>Um app que organiza o dia de quem tem TDAH ou superdotação.</p>
+  <div class="mao"><a class="pri fogo" href="https://www.instagram.com/marllongabrel/" target="_blank" rel="noopener" aria-label="Me chama quando abrir, no Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17" cy="7" r=".9" fill="currentColor"/></svg>Me chama quando abrir</a></div>
+  <button class="ouvir nofone" type="button" data-som aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="onda" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6.3a8.5 8.5 0 0 1 0 11.4"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Quero te ouvir</span></button></div>
+ </div>
+
+ <div class="bloco creme" id="video" role="region" aria-labelledby="t-video"><div class="par">
+   <div class="diz"><h2 id="t-video" tabindex="-1">Eu explico. De novo.</h2><p>Já expliquei na feira, no ponto de ônibus e no churrasco.</p></div>
+   <div class="fone" data-video="explica">
+    <video src="video/explica.mp4" controls playsinline preload="none" poster="video/explica.jpg" width="720" height="1280" aria-label="A Faísca explica como o app funciona"></video>
+    <button class="play" type="button" aria-label="Ver com som: a Faísca explica como o app funciona"><span><b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg></b><i>Ver com som</i></span></button>
+   </div>
+   <ol class="passos">
+    <li><h3>Tu me conta como é a tua cabeça.</h3><p>Uma pergunta por vez. Cansou? Pula.</p></li>
+    <li><h3>Tu escolhe o meu jeito.</h3><p>Debochada, mansa ou calada.</p></li>
+    <li><h3>Eu apareço na hora.</h3><p>De acordar, de sair, de bater o ponto, de segurar a compra.</p></li>
+    <li><h3>No fim da semana, tá tudo anotado.</h3><p>Não é boletim. Ninguém precisa assinar.</p></li>
+   </ol>
+ </div></div>
+ <div class="bloco laranja" id="dia" role="region" aria-labelledby="t-dia"><div class="diz">
+   <h2 id="t-dia" tabindex="-1">Agora, um dia comigo.</h2><p>Vai descendo. O dia anda junto, das 6:12 até a brasa dormir.</p>
+   <button class="ouvir claro" type="button" data-som aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="onda" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6.3a8.5 8.5 0 0 1 0 11.4"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Quero te ouvir</span></button>
+ </div></div>
 </section>
 
 <section id="abas" aria-labelledby="t-abas">
- <div class="fala"><h2 id="t-abas" tabindex="-1">Tudo isso antes das 9h.</h2><p>E ainda nem saiu da cama.</p><ul class="ouve"><li>A hora some.</li><li>Não começo.</li><li>Esqueci.</li><li>Que tédio.</li><li>Dia perdido.</li><li>Gastei sem ver.</li></ul></div>
- <div class="fala"><h3>Uma coisa por vez.</h3><p>Eu te mostro a da hora. O resto espera.</p></div>
+ <div class="palco">
+ <div class="fala"><h2 id="t-abas" tabindex="-1">Cabeça cheia?</h2><p>Joga tudo aqui.</p><ul class="ouve"><li>A hora some.</li><li>Não começo.</li><li>Esqueci.</li><li>Que tédio.</li><li>Dia perdido.</li><li>Gastei sem ver.</li></ul></div>
+ <div class="fala"><h3>Eu guardo.</h3><p>E te devolvo uma.</p></div>
+ </div>
 </section>
 
 <section id="predio" aria-labelledby="t-predio">
- <div class="fala"><h2 id="t-predio" tabindex="-1">Teu alarme vira um prédio.</h2><p>Numa janela, tu. Na outra, o que te tira da cama.</p></div>
+ <div class="palco">
+ <div class="fala"><h2 id="t-predio" tabindex="-1">De manhã, eu te acordo.</h2><p>Numa janela, tu. Na outra, o que te tira da cama.</p></div>
  <div class="fala"><h3>Olha quem apareceu.</h3><p>O sol sobe contigo. Bronca não tem.</p></div>
+ </div>
 </section>
 
 <section id="porta" aria-labelledby="t-porta">
- <div class="fala"><h2 id="t-porta" tabindex="-1">Sair agora: R$ 5.</h2><p>Atrasar: R$ 28. Eu faço a conta antes da porta.</p></div>
+ <div class="palco">
+ <div class="fala"><h2 id="t-porta" tabindex="-1">Sai agora, R$ 5.</h2><p>Enrola, R$ 28. Eu faço a conta antes da porta.</p></div>
  <div class="fala"><h3>R$ 23 ficaram contigo.</h3><p>Ninguém nem olhou.</p></div>
+ </div>
 </section>
 
 <section id="ponto" aria-labelledby="t-ponto">
+ <div class="palco">
  <div class="fala"><h2 id="t-ponto" tabindex="-1">Bate o ponto.</h2><p>Antes de sentar. Eu te lembro na hora.</p></div>
- <div class="fala"><h3>Confere.</h3><p>7:58. Tá anotado. Pode esquecer.</p></div>
+ <div class="fala"><h3>Confere.</h3><p>7:58. Tá tudo anotado.</p></div>
+ </div>
 </section>
 
 <section id="compra" aria-labelledby="t-compra">
- <div class="fala"><h2 id="t-compra" tabindex="-1">Quer esse tênis agora?</h2><p>Fogo de palha passa. Espera comigo.</p></div>
- <div class="fala"><h3>Fogo de palha.</h3><p>R$ 399 ficaram contigo. Amanhã eu pergunto de novo.</p></div>
+ <div class="palco">
+ <div class="fala"><h2 id="t-compra" tabindex="-1">Viu promoção?</h2><p>Deixa comigo até amanhã.</p></div>
+ <div class="fala"><h3>Fogo de palha.</h3><p>R$ 399 ficaram contigo. Amanhã tu decide.</p></div>
+ </div>
 </section>
 
 <section id="ruim" aria-labelledby="t-ruim">
+ <div class="palco">
  <div class="fala"><h2 id="t-ruim" tabindex="-1">Perdeu a manhã?</h2><p>Acontece. Nada zerou.</p></div>
  <div class="fala"><h3>O dia continua daqui.</h3><p>Um dia ruim não é o fim de tudo.</p></div>
+ </div>
 </section>
 
 <section id="tarefa" aria-labelledby="t-tarefa">
- <div class="fala"><h2 id="t-tarefa" tabindex="-1">Louça de três dias.</h2><p>Desse tamanho ninguém começa.</p></div>
- <div class="fala"><h3>Um copo. Um só.</h3><p>Eu corto até caber.</p></div>
+ <div class="palco">
+ <div class="fala"><h2 id="t-tarefa" tabindex="-1">Tarefa de vinte minutos.</h2><p>Três dias carregando.</p></div>
+ <div class="fala"><h3>Uma coisa. Só uma.</h3><p>Um copo. É assim que começa.</p></div>
+ </div>
 </section>
 
 <section id="tedio" aria-labelledby="t-tedio">
- <div class="fala"><h2 id="t-tedio" tabindex="-1">Tédio dói.</h2><p>Entendeu na primeira, cansou na segunda.</p></div>
- <div class="fala"><h3>Narra como se fosse final.</h3><p>Eu mudo a regra. Tu termina.</p></div>
+ <div class="palco">
+ <div class="fala"><h2 id="t-tedio" tabindex="-1">Isso não é preguiça.</h2><p>Preguiça descansa.</p></div>
+ <div class="fala"><h3>Narra como se fosse final.</h3><p>Eu mudo a regra. E tu nem bocejou.</p></div>
+ </div>
 </section>
 
 <section id="jeito" aria-labelledby="t-jeito">
- <div class="fala"><h2 id="t-jeito" tabindex="-1">E eu, falo como?</h2><p>Toca numa. Dá pra trocar depois.</p>
+ <div class="palco">
+ <div class="fala"><h2 id="t-jeito" tabindex="-1">E eu, falo como?</h2><p>Toca numa e escuta.</p>
   <div class="mao" role="group" aria-label="jeito de falar">
-   <button type="button" class="pil" aria-pressed="true">“O sol chegou primeiro.”</button>
-   <button type="button" class="pil" aria-pressed="false">“Tô aqui contigo.”</button>
-   <button type="button" class="pil" aria-pressed="false" aria-label="calada">“…”</button>
+   <button type="button" class="pil" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="onda" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6.3a8.5 8.5 0 0 1 0 11.4"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>“Bora, que o sol não espera!”</button>
+   <button type="button" class="pil" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="onda" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6.3a8.5 8.5 0 0 1 0 11.4"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>“Sem pressa... Eu fico aqui.”</button>
+   <button type="button" class="pil" aria-pressed="false" aria-label="calada: Oi."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path class="onda" d="M15.5 9a4.5 4.5 0 0 1 0 6M18.3 6.3a8.5 8.5 0 0 1 0 11.4"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>“Oi.”</button>
   </div></div>
-</section>
+ </div>
 
-<section id="papo" aria-labelledby="t-papo">
- <div class="folha"><h2 id="t-papo" tabindex="-1">Sem enrolação.</h2>
-  <dl>
-   <div><dt>Preciso de diagnóstico?</dt><dd>Não. Desconfiança já serve.</dd></div>
-   <div><dt>Isso é tratamento?</dt><dd>Não. É companhia pro dia.</dd></div>
-   <div><dt>Tem nota, estrela, bronca?</dt><dd>Não, não e não.</dd></div>
-   <div><dt>Abre sozinha no iPhone?</dt><dd>Não. Chega o aviso, tu toca, eu apareço.</dd></div>
-   <div><dt>Já dá pra usar?</dt><dd>No navegador do celular, sim. O app do iPhone tá em teste.</dd></div>
-  </dl></div>
+ <div class="bloco noite" id="mais" role="region" aria-labelledby="t-mais"><div class="par troca">
+   <div class="diz"><h2 id="t-mais" tabindex="-1">Respondeu na cabeça. Só na cabeça.</h2><p>A mensagem nem saiu. Atrasado também chega.</p></div>
+   <div class="fone" data-video="era-so-isso">
+    <video src="video/era-so-isso.mp4" controls playsinline preload="none" poster="video/era-so-isso.jpg" width="720" height="1280" aria-label="Era só isso, vídeo da Faísca"></video>
+    <button class="play" type="button" aria-label="Ver com som: a mensagem que nunca foi mandada"><span><b><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg></b><i>Ver com som</i></span></button>
+   </div>
+ </div></div>
+ <div class="bloco creme" id="papo" role="region" aria-labelledby="t-papo"><div class="papo">
+   <h2 id="t-papo" tabindex="-1">Sem enrolação.</h2>
+   <div class="lista"><details open><summary>Pra quem é?</summary><p>Adulto com TDAH, superdotação ou os dois.</p></details><details><summary>Preciso de diagnóstico?</summary><p>Não. Desconfiança já serve.</p></details><details><summary>Isso é tratamento?</summary><p>Não. É companhia pro dia.</p></details><details><summary>Tem nota, estrela, bronca?</summary><p>Não, não e não.</p></details><details><summary>Abre sozinha no iPhone?</summary><p>Não. Chega o aviso, tu toca, eu apareço.</p></details><details><summary>Já dá pra usar?</summary><p>No navegador do celular, sim. O app do iPhone tá em teste.</p></details></div>
+ </div></div>
 </section>
 
 <section id="fim" aria-labelledby="t-fim">
- <div class="fala"><h2 id="t-fim" tabindex="-1">Quase acesa.</h2><p>Em pré-lançamento. Quando abrir, eu conto no @marllongabrel.</p>
-  <div class="mao"><a class="pri fogo" id="chama" href="https://www.instagram.com/marllongabrel/" target="_blank" rel="noopener" aria-label="Me chama quando abrir, no Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17" cy="7" r=".9" fill="currentColor"/></svg>Me chama quando abrir</a><p class="pe">Faísca, 2026</p></div></div>
+ <div class="palco">
+ <div class="fala"><h2 id="t-fim" tabindex="-1">Quase acesa.</h2><p>Em breve na App Store e no Google Play. Eu conto no @marllongabrel.</p>
+  <div class="mao"><a class="pri fogo" id="chama" href="https://www.instagram.com/marllongabrel/" target="_blank" rel="noopener" aria-label="Me chama quando abrir, no Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17" cy="7" r=".9" fill="currentColor"/></svg>Me chama quando abrir</a></div></div>
+ </div>
+
+ <footer class="bloco tinta" id="rodape">
+   <div class="cols"><p class="lema">A brasa que nunca apaga.</p>
+    <ul><li><a href="#video">Como funciona</a></li><li><a href="#dia">Um dia comigo</a></li><li><a href="#papo">Perguntas</a></li><li><a href="https://www.instagram.com/marllongabrel/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+   <p class="nome" aria-hidden="true">Faísca</p>
+   <p class="pe">Não é tratamento nem diagnóstico. É companhia pro dia. 2026</p>
+ </footer>
 </section>
 
 <section id="laco" aria-labelledby="t-laco">
- <div class="fala"><h2 id="t-laco" tabindex="-1">Amanhã tem de novo.</h2><p>Eu também.</p></div>
+ <div class="palco">
+ <div class="fala"><h2 id="t-laco" tabindex="-1">Boa noite.</h2><p>Amanhã tem de novo. Eu também.</p></div>
+ </div>
+ <div class="bloco creme eco" aria-hidden="true"></div>
 </section>
 
 </main>
-<script src="desenho.js"></script>
-<script src="som.js"></script>
-<script src="textos.js"></script>
-<script src="mundo.js"></script>
-<script src="capitulos.js"></script>
-<script src="pagina.js"></script>
+<a id="desce" href="#video"><span>Vê como funciona</span><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5.5 12.5L12 19l6.5-6.5"/></svg></b></a>
+<script src="desenho.js?v=e9969c02"></script>
+<script src="som.js?v=9c959ccd42d3"></script>
+<script src="textos.js?v=2796052d"></script>
+<script src="mundo.js?v=7d7339b7"></script>
+<script src="capitulos.js?v=dba23128"></script>
+<script src="pagina.js?v=a8618914"></script>
 </body>
 </html>

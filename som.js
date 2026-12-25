@@ -1,6 +1,6 @@
 /* som: nasce mudo. só liga quando a pessoa escolhe. tudo aqui é feito na hora, menos a voz dela, que já estava gravada */
 let somLigado=false,ctx=null,mestre=null,chiado=null;
-function audio(){if(!somLigado)return null;try{if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();mestre=ctx.createGain();mestre.gain.value=.5;mestre.connect(ctx.destination);chiado=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=chiado.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ctx.state==='suspended')ctx.resume();return ctx}catch(e){return null}}
+function audio(){if(!somLigado)return null;try{if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();mestre=ctx.createGain();mestre.gain.value=.5;mestre.connect(ctx.destination);chiado=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=chiado.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(ctx.state!=='running')ctx.resume();return ctx}catch(e){return null}}
 function nota(f,em=0,dur=.3,g=.18,ate=0,tipo='triangle'){const a=audio();if(!a)return;const t=a.currentTime+em+.01,o=a.createOscillator(),v=a.createGain();o.type=tipo;o.frequency.setValueAtTime(f,t);if(ate)o.frequency.exponentialRampToValueAtTime(ate,t+dur*.9);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+.015);v.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(v);v.connect(mestre);o.start(t);o.stop(t+dur+.05)}
 function ruido(em,dur,g,f0,f1,tipo='bandpass',q=1){const a=audio();if(!a)return;const t=a.currentTime+em+.01,s=a.createBufferSource(),f=a.createBiquadFilter(),v=a.createGain();s.buffer=chiado;s.loop=true;f.type=tipo;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(g,t+Math.min(.02,dur*.25));v.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(v);v.connect(mestre);s.start(t,Math.random()*.5);s.stop(t+dur+.05)}
 const X={
@@ -12,18 +12,15 @@ const X={
 };
 const vibra=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
-/* ---------- a voz dela: acha a gravação pelo texto da tela, um jeito por personalidade ---------- */
-let VOZES=null,pedeV=null,nV=0,fontesV=[],fimV=0;const gravV=new Map();
-const lisaV=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-const trazVoz=()=>pedeV||(pedeV=fetch('vozes.json').then(r=>r.json()).then(j=>VOZES=j).catch(()=>{pedeV=null}));
-/* junta os maiores trechos gravados. frase com hora ou preço não foi gravada e fica só escrita */
-function achaV(t,M){const F=(t.match(/[^.?!:\n]+/g)||[]).map(lisaV).filter(Boolean),L=[];for(let i=0;i<F.length;){let j=F.length;while(j>i&&!Object.hasOwn(M,F.slice(i,j).join(' ')))j--;if(j===i)i++;else{L.push(F.slice(i,j).join(' '));i=j}}return L}
-function calaV(){nV++;fimV=0;const t=ctx?ctx.currentTime:0;for(const[s,v]of fontesV)try{v.gain.setTargetAtTime(0,t,.02);s.stop(t+.12)}catch(e){}fontesV=[]}
-const TOM_=['debochada','mansa','muda'];
-async function falaV(texto,tom){
-  calaV();const a=audio();if(!a)return;const n=nV;await trazVoz();if(n!==nV||!VOZES||!somLigado)return;const k=TOM_[tom],M=VOZES[k]||{},L=achaV(texto,M);if(!L.length)return;
-  const bs=await Promise.all(L.map(x=>{const q=k+x;if(!gravV.has(q))gravV.set(q,a.decodeAudioData(Uint8Array.from(atob(M[x]),y=>y.charCodeAt(0)).buffer).catch(()=>null));return gravV.get(q)}));
-  if(n!==nV||!somLigado)return;let t=a.currentTime+.05;for(const b of bs)if(b){const s=a.createBufferSource(),v=a.createGain();v.gain.value=1.6;s.buffer=b;s.connect(v);v.connect(mestre);s.start(t);fontesV.push([s,v]);t+=b.duration+.14}
-  fimV=performance.now()+(t-a.currentTime)*1e3}
-const falando=()=>performance.now()<fimV;
+/* ---------- a voz dela: gravada, num tocador comum. tocador comum fala mesmo com o iPhone no silencioso; o motor de efeitos, não ---------- */
+let VOZES=null,pedeV=null,nV=0,filaV=[],esperaV=0;const urlV=new Map(),bico=new Audio();bico.preload='auto';
+const trazVoz=()=>pedeV||(pedeV=fetch('vozes.json?v=f82342d3').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>VOZES=j).catch(()=>{pedeV=null}));
+const som_=(b,t)=>URL.createObjectURL(new Blob([b],{type:t})),urlDe=n=>{if(!urlV.has(n))urlV.set(n,som_(Uint8Array.from(atob(VOZES[n]),y=>y.charCodeAt(0)),'audio/mpeg'));return urlV.get(n)};
+/* um sopro mudo no toque da pessoa: é o que deixa o navegador falar sozinho depois */
+function soltaBico(){const n=800,v=new DataView(new ArrayBuffer(44+n)),p=(o,s)=>[...s].forEach((x,i)=>v.setUint8(o+i,x.charCodeAt(0)));p(0,'RIFF');v.setUint32(4,36+n,true);p(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);p(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);bico.src=som_(v.buffer,'audio/wav');bico.play().catch(()=>{})}
+function tocaV(){const n=filaV.shift();if(!n)return;bico.src=urlDe(n);bico.play().catch(()=>{})}
+bico.addEventListener('ended',()=>{const n=nV;esperaV=setTimeout(()=>n===nV&&tocaV(),120)});
+function calaV(){nV++;filaV=[];clearTimeout(esperaV);if(!bico.paused)bico.pause()}
+async function falaV(nomes){if(!somLigado||!nomes||!nomes.length)return;calaV();const n=nV;await trazVoz();if(n!==nV||!VOZES||!somLigado)return;filaV=nomes.filter(x=>VOZES[x]);tocaV()}
+const falando=()=>!bico.paused&&!bico.ended;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)calaV()});

@@ -56,7 +56,7 @@ function paisagem(p){const w=M.x1-M.x0;let g=c.createLinearGradient(0,M.y0,0,0);
   morros(.12,700,520,330,p.m1,31);morros(.3,390,262,218,p.m2,32,p.bola);morros(.55,560,400,108,p.m3,33);
   c.fillStyle=rgb(p.ch);c.fillRect(M.x0,0,w,M.y1);const cl=mix(p.ch,p.n,.45);for(let v=Math.floor((M.x0+M.fundo)/230)-1;v*230-M.fundo<M.x1;v++)caixa(v*230-M.fundo,30,104,10,5,rgb(cl));
   /* a hora, pintada na estrada */
-  if(M.verHora>.01){const px=(M.H-M.chao)/M.z,y=44,h=px-y,fs=Math.min(h*1.12,M.larga?260:430);c.save();c.globalAlpha*=M.verHora;const larg=M.larga;letra(M.hora,fs,rgb(p.n),larg?(M.lado-M.cx)/M.z-fs*.03:0,y+h*.46,larg?'left':'center');c.restore()}}
+  if(M.verHora>.01){const px=(M.H-(M.larga?0:M.faixa)-M.chao)/M.z,y=M.larga?44:34,h=px-y,fs=Math.min(h*1.12,M.larga?260:430);c.save();c.globalAlpha*=M.verHora;const larg=M.larga;letra(M.hora,fs,rgb(p.n),larg?(M.lado-M.cx)/M.z-fs*.03:0,y+h*.46,larg?'left':'center');c.restore()}}
 /* a cor nova nasce da Faísca e cobre tudo, com um anel na frente */
 const ABRE=.62;
 function mundo(){paisagem(M.cor);const v=M.vem;if(!v)return;const u=(T-v.t)/ABRE;if(parado()||u>=1){M.cor=v.p;M.vem=null;paisagem(M.cor);return}const R=saida(u)*Math.hypot(Math.max(v.x-M.x0,M.x1-v.x),Math.max(v.y-M.y0,M.y1-v.y))+20;c.save();c.beginPath();c.arc(v.x,v.y,R,0,TAU);c.clip();paisagem(v.p);c.restore();c.lineWidth=70*(1-u);c.strokeStyle=rgb(v.p.k==='breu'?[43,48,59]:v.p.s,.8*(1-u));c.beginPath();c.arc(v.x,v.y,R,0,TAU);c.stroke()}

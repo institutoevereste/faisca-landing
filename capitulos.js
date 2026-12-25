@@ -11,11 +11,15 @@ const faz_=(f)=>{c.save();f();c.restore()};
 const dentro_=(x,y,r,o={})=>{A.sac=M.sEu;const f=vira('eu',M.eu,.4,0);gente_({x,y,r,t:T,olho:M.ob,g:.35,fx:f[0],fy:f[1],sem:1,...o})};
 const MOTIVOS=[['cafe','Café'],['bicho','Bicho'],['alguem','Alguém'],['ideia','Ideia'],['musica','Música'],['sol','Sol']];
 
-/* 5:58 · a brasa acende com a rolagem */
+/* o celular da abertura. ela mora dentro dele, apagada, e acende com a rolagem ou no botão */
+function fone_(dy=0){const f=M.fone;if(!f)return;const{w,h}=f,b=w*.045,r=w*.17;c.save();c.translate(0,dy-f.y);caixa(-w/2,-h,w,h,r,CREME);caixa(-w/2+b,-h+b,w-2*b,h-2*b,r-b,'#1E222C');caixa(-w*.14,-h+b*2,w*.28,w*.07,w*.035,TINTA);if(f.hora)letra('5:58',w*.21,CREME,0,-h+w*.36);c.restore()}
+const luzEla=()=>M.acendeu?S_(0,.5,T-M.acendeu):0;
+/* 5:58 · a brasa acende */
 cap('inicio',{hora:358,cor:['breu'],semHora:1,
  eu:()=>({x:-M.cx/M.z-220,olho:'espiral'}),
- ela:q=>({x:0,meio:M.heroi.y,r:M.heroi.r,br:1-S_(.3,.7,q),frio:.55*(1-S_(0,.35,q)),fogo:S_(.35,.75,q)*.9,olho:q<.38?'dorme':'feliz',livre:1}),
- marcos:[[.38,()=>{X.acende();sacode('sEla',1);respinga(0,-M.heroi.y,34,900);bate(.5)}]]});
+ ela(q){const l=luzEla();q=Math.max(q,l);const a=S_(.3,.7,q)*(M.larga?0:1);return{x:0,meio:M.heroi.y-M.heroi.r*.2*a,r:M.heroi.r*(1-.2*a),br:1-S_(.3,.7,q),frio:.55*(1-S_(0,.35,q)),fogo:S_(.35,.75,q)*.9,olho:q<.38?'dorme':'feliz',livre:1,fala:1}},
+ obj:()=>fone_(),
+ marcos:[[.38,()=>{if(M.acendeu)return;X.acende();sacode('sEla',1);respinga(0,-M.heroi.y,34,900);bate(.5)}]]});
 
 /* 6:12 · tudo junto na cabeça */
 const ABAS=['A hora\nsome','Não\ncomeço','Esqueci','Que\ntédio','Dia\nperdido','Gastei\nsem ver'];
@@ -91,19 +95,17 @@ cap('tedio',{hora:1020,cor:['cinza','festa'],b:.36,fixo:[.12,.95],
  frente(q){if(q<.34&&!parado())for(let i=0;i<3;i++){const u=(T*.22+i/3)%1;c.save();c.globalAlpha*=Math.sin(Math.PI*u);letra('z',44+u*26,TINTA,-160+u*46,-180-u*130);c.restore()}if(q>.38&&M.dia%5===0)microfone(-118,-118,.66,-.35)},
  marcos:[[.36,()=>{bate(.6);pancada(80,.9);sacode('sEu',1);sacode('sEla',1);vibra(12);const r=M.dia%5;if(r===0){X.torcida();pow('GOOOL!',-10,-300,{s:.86,d:1.5})}else if(r===1){X.festa();po(40,-300,12,{f:'nota',cor:[TINTA,VINHO,TEAL2],v:360,g:-120,r:24,d:1.8,l:420,em:.7})}else if(r===3){X.voa();pow('VUPT!',0,-300,{s:.86,d:1.2})}else X.boing(300,.12)}],[.9,()=>{X.salva();respinga(80,-300,20,760)}]]});
 
-/* 18:30 · três jeitos de falar. aqui ela cresce e a pessoa escolhe */
+/* 18:30 · três jeitos de falar. aqui ela cresce, a pessoa toca e ouve */
 cap('jeito',{hora:1110,cor:['tarde'],b:2,mao:1,fixo:[.5],
  eu:q=>({x:-190,olho:'leve'}),
  ela:q=>({x:70,r:[122,116,100][tom],fogo:[.6,.22,0][tom],olho:['curta','feliz','dorme'][tom],fala:1})});
 
-/* 20:00 · perguntas: a folha passa por cima */
-cap('papo',{hora:1200,cor:['vinho'],b:2,muda:1,fixo:[.5],eu:()=>({x:-100,g:.6,olho:'leve'}),ela:()=>({x:92,r:70,fogo:.3,olho:'feliz'})});
-
-/* 22:30 · pré-lançamento. o botão leva pro Instagram: o endereço fica no index.html, em três lugares */
+/* 22:30 · pré-lançamento. o botão leva pro Instagram: o endereço fica no index.html */
 cap('fim',{hora:1350,cor:['noite'],b:2,mao:1,fixo:[.5],
  eu:()=>({x:-92,g:1,olho:'leve'}),ela:()=>({x:88,r:84,fogo:M.aceso?1:.45,olho:'feliz'})});
 
 /* a noite passa correndo e a brasa volta a ser a do começo. dali, o dia roda de novo */
 cap('laco',{hora:1798,horaIni:1350,cor:['noite','breu'],b:.42,fixo:[.2,.2],volta:1,
  eu(q){const k=S_(.42,.58,q);return{x:lerp(-92,-M.cx/M.z-220,k),g:1-S_(.05,.3,q),olho:'dorme'}},
+ obj:q=>{const k=meio(L_(.5,.92,q));if(k>0)fone_((1-k)*(M.H/M.z+200))},
  ela(q){const k=meio(L_(.44,.94,q)),b=S_(.08,.34,q);return{x:lerp(88,0,k),meioDe:[84,M.heroi.y,k],r:lerp(84,M.heroi.r,k),br:b,frio:.55*S_(.1,.4,q),fogo:.45*(1-b),olho:'dorme',livre:k>.02}}});
