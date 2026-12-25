@@ -1,0 +1,81 @@
+:root{color-scheme:light;--tinta:#12151C;--creme:#FFF4EC;--faisca:#FF4B1F;--titulo:'Bricolage Grotesque','Arial Black',sans-serif;--texto:'Atkinson Hyperlegible',Verdana,sans-serif;--lado:24px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--fundo,#12151C);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--creme);font:20px/1.35 var(--texto);overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer}
+button,.pri,.sec{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:4px solid #FFF;outline-offset:3px;box-shadow:0 0 0 3px #12151C}
+[tabindex="-1"]:focus{outline:0;box-shadow:none}
+.ouve{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* o mundo fica parado atrás. a página rola por cima e ele anda */
+#mundo{position:fixed;left:0;top:0;z-index:0;pointer-events:none}
+
+/* topo: marca, caminhos, som e o botão que importa */
+#topo{position:fixed;z-index:9;inset:0 0 auto;height:72px;padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));display:flex;align-items:center;gap:8px;pointer-events:none}
+#topo>*{pointer-events:auto}
+#topo::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--creme);opacity:0;transition:opacity .15s}#topo.claro::before{opacity:1}
+#topo a{text-decoration:none}
+.marca{display:flex;align-items:center;gap:9px;height:46px;padding:0 17px 0 6px;border-radius:23px;background:#171124;color:var(--creme);font:800 24px/1 var(--titulo);letter-spacing:-.045em;margin-right:auto}
+.marca svg{width:34px;height:34px}
+#topo nav{display:none}
+#som{flex:none;width:46px;height:46px;border-radius:23px;background:#171124;color:var(--creme);display:grid;place-items:center}
+#som svg{width:25px;height:25px}
+#som .mudo,#som[aria-pressed=false] .onda{display:none}#som[aria-pressed=false] .mudo{display:inline}
+.me{flex:none;white-space:nowrap;height:46px;padding:0 19px;border-radius:23px;background:var(--faisca);color:var(--tinta);font-weight:700;font-size:19px;display:grid;place-items:center}
+
+main{position:relative;z-index:1}
+h1,h2,h3{font-family:var(--titulo);font-weight:800;letter-spacing:-.045em;line-height:.94;font-size:clamp(42px,min(14.6vw,8vh),92px);text-wrap:balance}
+.fala>p{font-size:clamp(20px,min(5.7vw,2.9vh),26px);margin-top:.6em;max-width:25em;text-wrap:balance}
+.pri,.sec{border-radius:36px;font-weight:700;text-align:center;text-decoration:none;padding:6px 24px;display:flex;align-items:center;justify-content:center;gap:10px;transition:scale .16s ease-out,opacity .2s,translate .3s}
+.pri{min-height:64px;font-size:22px;background:var(--creme);color:var(--tinta)}
+.fogo{background:var(--faisca)}
+.pri svg{flex:none;width:25px;height:25px}
+.sec{min-height:54px;font-size:20px;background:#2B303B;color:var(--creme)}
+.sec svg{width:22px;height:22px}
+.pri:active,.sec:active,.pil:active{scale:.97}
+.pil{min-height:clamp(50px,6.8vh,60px);border-radius:30px;padding:6px 22px;background:#FFF;color:var(--tinta);font-weight:700;font-size:19px;text-align:left;transition:scale .16s ease-out,background .16s}
+.pil[aria-pressed=true]{background:var(--faisca)}
+.pe{font-size:18px;text-align:center}
+
+/* sem script, é uma página comum: tudo escrito, um bloco depois do outro */
+section{padding:88px var(--lado) 40px}
+.mao{display:grid;gap:8px;margin-top:22px}
+
+/* com script, a fala fica no lugar e o mundo passa por baixo */
+.viva section{padding:0;height:195svh;pointer-events:none}
+.viva .fala{position:fixed;left:var(--lado);right:var(--lado);top:90px;color:var(--cor,#FFF4EC)}
+.viva .fala>*{opacity:0;translate:0 16px;transition:opacity .13s,translate .13s}
+.viva .fala.on>*{opacity:1;translate:none;transition:opacity .3s .1s,translate .42s cubic-bezier(.2,1.3,.4,1) .1s}
+.viva .fala.on>p{transition-delay:.17s}.viva .fala.on>.mao{transition-delay:.22s}
+.viva .on .mao{pointer-events:auto}
+.viva .mao{position:fixed;left:var(--lado);right:var(--lado);bottom:max(20px,env(safe-area-inset-bottom));margin:0}
+.viva #inicio{height:100svh}.viva #abas{height:235svh}.viva #predio{height:210svh}.viva #porta{height:225svh}.viva #jeito{height:160svh}.viva #fim{height:190svh}.viva #laco{height:270svh}
+.viva #papo{height:auto;padding:86svh 0 0}
+
+/* perguntas: uma folha clara por cima do mundo */
+.folha{background:var(--creme);color:var(--tinta);border-radius:44px;padding:44px var(--lado) 48px;margin:0 calc(var(--lado)*-1);pointer-events:auto}
+.viva .folha{margin:0}
+.folha dl{margin-top:28px;display:grid;gap:22px}
+.folha dt{font-weight:700;font-size:23px;line-height:1.2}
+.folha dd{font-size:21px;margin-top:3px;text-wrap:pretty}
+
+@media (max-width:430px){.pri{font-size:20px;padding:6px 14px;gap:9px;white-space:nowrap}}
+@media (max-width:360px){.pri{font-size:18.7px;padding:6px 10px;gap:8px}}
+@media (max-width:360px){#topo{padding:0 10px;gap:5px}.marca{font-size:20px;gap:6px;padding:0 12px 0 6px}.me{padding:0 13px;font-size:17px}}
+@media (max-height:640px) and (max-width:639px){.viva .fala{top:76px}#topo{height:66px}.fala>p{font-size:19px;margin-top:.45em}h1,h2,h3{font-size:clamp(38px,min(13vw,8vh),46px)}.pri{min-height:56px}.sec{min-height:48px}.mao{gap:6px}.pil{min-height:46px}.viva .mao{bottom:14px}}
+@media (min-width:640px){:root{--lado:48px}#topo{height:84px;padding:0 28px;gap:10px}#topo nav{display:flex;gap:2px;background:#171124;border-radius:23px;padding:0 8px;color:var(--creme);font-weight:700;font-size:18px}#topo nav a{height:46px;padding:0 14px;display:grid;place-items:center}.viva .fala{top:116px}.mao{max-width:560px}.folha{border-radius:64px;padding:72px var(--lado)}}
+/* tela larga: a fala de um lado, o mundo acontece do outro */
+@media (min-width:640px) and (min-aspect-ratio:11/10){
+ :root{--lado:max(5vw,calc(50vw - 680px))}
+ h1,h2,h3{font-size:clamp(38px,min(5.9vw,11vh),100px)}
+ .fala>p{font-size:clamp(20px,2.8vh,27px)}
+ .viva .fala{top:clamp(84px,19vh,210px);right:auto;width:min(41vw,600px)}
+ .viva .mao{position:static;margin-top:clamp(14px,3.6vh,36px);max-width:430px}
+ .pe{text-align:left;padding-left:6px}
+ .folha{display:grid;grid-template-columns:5fr 7fr;gap:5vw;padding:clamp(48px,11vh,120px) var(--lado)}
+ .folha dl{margin:0;gap:30px}.folha dt{font-size:27px}.folha dd{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){*,.viva .fala>*,.viva .fala.on>*{transition:none!important;translate:none!important}.pri:active,.sec:active,.pil:active{scale:none}}
