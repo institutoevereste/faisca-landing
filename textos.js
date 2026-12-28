@@ -13,7 +13,7 @@ const TEXTOS={
  tarefa:[{t:'Tarefa de vinte minutos.',d:'Três dias carregando.',v:['vinte','dias']},{t:'Uma coisa. Só uma.',d:'Um copo. É assim que começa.',v:['uma','so','assim']}],
  tedio:[{t:'Isso não é preguiça.',d:'Preguiça descansa.',v:['preg','desc']},{t:'Narra como se fosse final.',d:'Eu mudo a regra. E tu nem bocejou.',v:['d:e tu nem bocejou']}],
  jeito:[{t:'E eu, falo como?',d:'Toca numa e escuta.',v:['d:e eu falo como']}],
- fim:[{t:'Quase acesa.',d:'Em breve na App Store e no Google Play. Eu conto no @marllongabrel.',v:['breve']}],
+ fim:[{t:'Quase acesa.',d:'Falta tu. Abre no navegador, de graça.',v:['entaovai','testa']}],
  laco:[{t:'Boa noite.',d:'Amanhã tem de novo. Eu também.',v:[['d:boa noite'],['m:boa noite'],['s:boa noite']]}]
 };
 /* a cada volta do dia, a regra contra o tédio é outra */

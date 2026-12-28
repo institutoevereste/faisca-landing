@@ -14,7 +14,7 @@ const vibra=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 /* ---------- a voz dela: gravada, num tocador comum. tocador comum fala mesmo com o iPhone no silencioso; o motor de efeitos, não ---------- */
 let VOZES=null,pedeV=null,nV=0,filaV=[],esperaV=0;const urlV=new Map(),bico=new Audio();bico.preload='auto';
-const trazVoz=()=>pedeV||(pedeV=fetch('vozes.json?v=f82342d3').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>VOZES=j).catch(()=>{pedeV=null}));
+const trazVoz=()=>pedeV||(pedeV=fetch('vozes.json?v=c716e9eb').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>VOZES=j).catch(()=>{pedeV=null}));
 const som_=(b,t)=>URL.createObjectURL(new Blob([b],{type:t})),urlDe=n=>{if(!urlV.has(n))urlV.set(n,som_(Uint8Array.from(atob(VOZES[n]),y=>y.charCodeAt(0)),'audio/mpeg'));return urlV.get(n)};
 /* um sopro mudo no toque da pessoa: é o que deixa o navegador falar sozinho depois */
 function soltaBico(){const n=800,v=new DataView(new ArrayBuffer(44+n)),p=(o,s)=>[...s].forEach((x,i)=>v.setUint8(o+i,x.charCodeAt(0)));p(0,'RIFF');v.setUint32(4,36+n,true);p(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);p(36,'data');v.setUint32(40,n,true);for(let i=0;i<n;i++)v.setUint8(44+i,128);bico.src=som_(v.buffer,'audio/wav');bico.play().catch(()=>{})}

@@ -100,7 +100,7 @@ cap('jeito',{hora:1110,cor:['tarde'],b:2,mao:1,fixo:[.5],
  eu:q=>({x:-190,olho:'leve'}),
  ela:q=>({x:70,r:[122,116,100][tom],fogo:[.6,.22,0][tom],olho:['curta','feliz','dorme'][tom],fala:1})});
 
-/* 22:30 · pré-lançamento. o botão leva pro Instagram: o endereço fica no index.html */
+/* 22:30 · o convite. o botão abre o app: o endereço fica no index.html */
 cap('fim',{hora:1350,cor:['noite'],b:2,mao:1,fixo:[.5],
  eu:()=>({x:-92,g:1,olho:'leve'}),ela:()=>({x:88,r:84,fogo:M.aceso?1:.45,olho:'feliz'})});
 
